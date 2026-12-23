@@ -5,6 +5,7 @@ export interface CardProps {
     onClick: () => void;
     selected: boolean;
     color?: string;
+    children?: React.ReactNode;
 }
 
 export const Card: React.FC<CardProps> = ({

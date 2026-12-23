@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Button } from "../../atoms/button/Button";
 import "./Dropdown.css";
 
-export const Dropdown:React.FC<{label:string}> = ({children, label}) => {
+export const Dropdown:React.FC<{label:string; children?: React.ReactNode}> = ({children, label}) => {
     const [open, setOpen] = useState(false);
 
     // onClickAway ... close the dropdown

@@ -1,4 +1,4 @@
-export const OrdersList:React.FC = ({children}) => {
+export const OrdersList:React.FC<{ children?: React.ReactNode }> = ({children}) => {
     return (
         <div>
             {children}

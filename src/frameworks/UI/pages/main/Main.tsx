@@ -50,23 +50,22 @@ function Main() {
             services.productService.subscribe(updateProductsList);
         services.userService.removeAllUsers();
         services.userService.addUser(
-            new UserControllerDto(
-                undefined,
-                "SylvainUserName",
-                "aA123456",
-                "Sylvain",
-                "Romiguier"
-            )
+            new UserControllerDto({
+                userName: "SylvainUserName",
+                password: "aA123456",
+                firstName: "Sylvain",
+                lastName: "Romiguier",
+            })
         );
         services.productService.removeAllProducts();
         services.productService.addProduct(
-            new ProductControllerDto("Apple", 10, undefined, "/assets/apple.jpg")
+            new ProductControllerDto({ name: "Apple", qtyInStock: 10, picture: "/assets/apple.jpg" })
         );
         services.productService.addProduct(
-            new ProductControllerDto("Pear", 15, undefined, "/assets/pear.jpg")
+            new ProductControllerDto({ name: "Pear", qtyInStock: 15, picture: "/assets/pear.jpg" })
         );
         services.productService.addProduct(
-            new ProductControllerDto("Cherry", 10, undefined, "/assets/cherry.jpg")
+            new ProductControllerDto({ name: "Cherry", qtyInStock: 10, picture: "/assets/cherry.jpg" })
         );
         return function () {
             unsubscribeUsersChange();
@@ -79,11 +78,10 @@ function Main() {
     const onProductAdd = async (product: ProductFormOutput) => {
         try {
             await services.productService.addProduct(
-                new ProductControllerDto(
-                    product.name,
-                    product.qtyInStock,
-                    undefined
-                )
+                new ProductControllerDto({
+                    name: product.name,
+                    qtyInStock: product.qtyInStock,
+                })
             );
         } catch (e) {
             if (e instanceof Error) {
@@ -96,11 +94,11 @@ function Main() {
     const onProductUpdate = async (product: ProductFormOutput) => {
         try {
             const _product = await services.productService.updateProduct(
-                new ProductControllerDto(
-                    product.name,
-                    product.qtyInStock,
-                    product.id
-                )
+                new ProductControllerDto({
+                    name: product.name,
+                    qtyInStock: product.qtyInStock,
+                    id: product.id,
+                })
             );
             if (_product.id) setSelectedProductId(undefined);
         } catch (e) {
@@ -116,13 +114,12 @@ function Main() {
     const onAddUser = async (user: UserFormOutput) => {
         try {
             await services.userService.addUser(
-                new UserControllerDto(
-                    undefined,
-                    user.userName,
-                    user.password,
-                    user.firstName,
-                    user.lastName
-                )
+                new UserControllerDto({
+                    userName: user.userName,
+                    password: user.password,
+                    firstName: user.firstName,
+                    lastName: user.lastName,
+                })
             );
         } catch (e) {
             if (e instanceof Error) {
@@ -134,14 +131,13 @@ function Main() {
 
     const onUpdateUser = async (user: UserFormOutput) => {
         if (!selectedUser!) return;
-        const userController = new UserControllerDto(
-            user.id,
-            user.userName,
-            undefined,
-            user.firstName,
-            user.lastName,
-            selectedUser.carts?.map((cart) => cart.toCartControllerDto())
-        );
+        const userController = new UserControllerDto({
+            id: user.id,
+            userName: user.userName,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            carts: selectedUser.carts?.map((cart) => cart.toCartControllerDto()),
+        });
         try {
             const _user = await services.userService.updateUser(userController);
             if (_user.id) setSelectedUserId(undefined);
@@ -165,9 +161,9 @@ function Main() {
     };
 
     const onAddOrder = async (order: OrderControllerDto) => {
-        if (!selectedUser!) return;
-        if (!selectedCart?.id!) return;
-        if (!order?.product?.id!) return;
+        if (!selectedUser) return;
+        if (!selectedCart?.id) return;
+        if (!order?.product?.id) return;
         try {
             await services.userService.addOrderToCart(
                 selectedUser.id,

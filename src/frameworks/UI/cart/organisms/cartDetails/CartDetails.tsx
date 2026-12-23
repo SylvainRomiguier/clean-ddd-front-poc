@@ -32,7 +32,12 @@ export const CartDetails: React.FC<CartDetailsProps> = ({
     >(undefined);
     useEffect(() => {
         if (selectedProductToOrder)
-            setLocalOrder(new OrderControllerDto(selectedProductToOrder.toProductControllerDto(), 0));
+            setLocalOrder(
+                new OrderControllerDto({
+                    product: selectedProductToOrder.toProductControllerDto(),
+                    qty: 0,
+                })
+            );
     }, [selectedProductToOrder]);
     return (
         <div className="cart-details">
@@ -73,10 +78,10 @@ export const CartDetails: React.FC<CartDetailsProps> = ({
                             value={localOrder?.qty || 0}
                             onChange={(value) => {
                                 setLocalOrder(
-                                    new OrderControllerDto(
-                                        selectedProductToOrder.toProductControllerDto(),
-                                        value
-                                    )
+                                    new OrderControllerDto({
+                                        product: selectedProductToOrder.toProductControllerDto(),
+                                        qty: value,
+                                    })
                                 );
                             }}
                         />

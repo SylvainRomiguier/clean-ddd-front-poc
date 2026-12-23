@@ -1,4 +1,4 @@
-export const Label: React.FC<{ color?: string; size?: number }> = ({
+export const Label: React.FC<{ color?: string; size?: number; children?: React.ReactNode }> = ({
     children,
     color = "black",
     size = 12,

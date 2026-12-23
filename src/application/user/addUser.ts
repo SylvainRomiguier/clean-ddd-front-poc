@@ -1,46 +1,17 @@
 import { IsErrorUserResult, IUserRepository } from "../../adapters/IUserRepository";
-import { UserControllerDto } from "../../adapters/UserDto";
-import { CartControllerDto } from "../../adapters/CartDto";
-import { OrderControllerDto } from "../../adapters/OrderDto";
-import { ProductControllerDto } from "../../adapters/ProductDto";
+import { UserControllerDto, userToControllerDto } from "../../adapters/UserDto";
 
 export const makeAddUser =
     (repository: IUserRepository) =>
-    async (
-        userController: UserControllerDto
-    ) => {
+    async (userController: UserControllerDto) => {
         const user = userController.toDomain();
-        if(user.password?.value.length === 0) throw new Error("Password is mandatory");
+        if (user.password?.value.length === 0)
+            throw new Error("Password is mandatory");
         const response = await repository.createUser(
-            new UserControllerDto(
-                user.id?.value,
-                user.userName.value,
-                user.password?.value,
-                user.firstName?.value,
-                user.lastName?.value,
-                user.carts.map(
-                    (cart) =>
-                        new CartControllerDto(
-                            cart.id.value,
-                            cart.creationDate,
-                            cart.orders.map(
-                                (order) =>
-                                    new OrderControllerDto(
-                                        new ProductControllerDto(
-                                            order.product.name.value,
-                                            order.product.qtyInStock.value,
-                                            order.product.id?.value
-                                        ),
-                                        order.qty.value,
-                                        order.id?.value
-                                    )
-                            )
-                        )
-                )
-            )
+            userToControllerDto(user)
         );
         if (!IsErrorUserResult(response)) {
-           return response.result;
+            return response.result;
         }
         throw new Error(response.reason);
     };

@@ -7,6 +7,15 @@ import {
     LastName,
 } from "./ValueObjects";
 
+export interface UserAttributes {
+    userName?: string;
+    id?: string;
+    password?: string;
+    firstName?: string;
+    lastName?: string;
+    carts?: Cart[];
+}
+
 export class User {
     id?: UniqueId;
     userName: UserName;
@@ -15,24 +24,17 @@ export class User {
     lastName?: LastName;
     carts: Cart[];
 
-    constructor(
-        userName?: string,
-        id?: string,
-        password?: string,
-        firstName?: string,
-        lastName?: string,
-        carts?: Cart[]
-    ) {
-        this.id = new UniqueId(id);
-        this.userName = new UserName(userName);
-        this.password = new Password(password);
-        this.firstName = new FirstName(firstName);
-        this.lastName = new LastName(lastName);
-        this.carts = carts || [];
+    constructor(attributes: UserAttributes) {
+        this.id = new UniqueId(attributes.id);
+        this.userName = new UserName(attributes.userName);
+        this.password = new Password(attributes.password);
+        this.firstName = new FirstName(attributes.firstName);
+        this.lastName = new LastName(attributes.lastName);
+        this.carts = attributes.carts || [];
     }
 
     isEqualTo(objectToCheck: User): boolean {
-        return objectToCheck.id?.value === this.id?.value;
+        return !!this.id?.isEqualTo(objectToCheck.id);
     }
 
     addCart = (cart: Cart) => {

@@ -1,6 +1,6 @@
 import { UserControllerDto, UserPresenterDto } from "../../adapters/UserDto";
-import { Listener, createObserver } from "../observer/Observer";
-import { productObserver } from "../product/productService";
+import { Listener } from "../observer/Observer";
+import { productObserver, userObserver, UserEvent } from "../observers";
 
 export interface UserUseCases {
     addUser: (user: UserControllerDto) => Promise<UserPresenterDto>;
@@ -20,9 +20,6 @@ export interface UserUseCases {
 export interface UserService extends UserUseCases {
     subscribe: (listener: Listener<UserEvent>) => () => void;
 }
-
-export type UserEvent = "CREATE_USER" | "UPDATE_USER" | "REMOVE_USER";
-const userObserver = createObserver<UserEvent>();
 
 export const makeUserService = (userUseCases: UserUseCases): UserService => ({
     addUser: async (user: UserControllerDto) => {

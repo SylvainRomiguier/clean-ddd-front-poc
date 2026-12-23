@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import "./Modal.css";
 
-export const Modal: React.FC<{ open: boolean; onClose: () => void }> = ({
+export const Modal: React.FC<{ open: boolean; onClose: () => void; children?: React.ReactNode }> = ({
     children,
     open = false,
     onClose,
