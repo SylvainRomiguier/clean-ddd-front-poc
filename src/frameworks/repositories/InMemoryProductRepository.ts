@@ -16,12 +16,12 @@ const inMemoryProductsToProductsPresenterDto = (
 ) => {
     const productsPresenterDto: ProductPresenterDto[] = [];
     for (const id in _products) {
-        const _product = new ProductPresenterDto(
-            _products[id].name,
-            _products[id].qtyInStock,
+        const _product = new ProductPresenterDto({
+            name: _products[id].name,
+            qtyInStock: _products[id].qtyInStock,
             id,
-            _products[id].picture
-        );
+            picture: _products[id].picture,
+        });
         productsPresenterDto.push(_product);
     }
     return productsPresenterDto;
@@ -34,12 +34,12 @@ export const makeInMemoryProductRepository = (
         const id = uniqueIdGenerator();
         product.id = id;
         products[id] = product;
-        const _product = new ProductPresenterDto(
-            product.name,
-            product.qtyInStock,
+        const _product = new ProductPresenterDto({
+            name: product.name,
+            qtyInStock: product.qtyInStock,
             id,
-            product.picture
-        );
+            picture: product.picture,
+        });
         return new Promise<ProductResult>((resolve) =>
             resolve({ result: _product })
         );
@@ -47,29 +47,29 @@ export const makeInMemoryProductRepository = (
     updateProduct: (product: ProductControllerDto) => {
         if (!product.id)
             throw new Error(`Repository : product id is undefined !`);
-        products[product.id] = new ProductControllerDto(
-            product.name,
-            product.qtyInStock,
-            product.id,
-            products[product.id].picture
-        );
+        products[product.id] = new ProductControllerDto({
+            name: product.name,
+            qtyInStock: product.qtyInStock,
+            id: product.id,
+            picture: products[product.id].picture,
+        });
         const _product = products[product.id].toProductPresenterDto();
         return new Promise<ProductResult>((resolve) =>
             resolve({ result: _product })
         );
     },
-    deleteProduct: (product: ProductControllerDto) => {
+    deleteProduct: (_product: ProductControllerDto) => {
         throw Error("Not implemented");
     },
     getProductById: (id: string) => {
         return new Promise<ProductResult>((resolve) => {
             if (products[id]) {
-                const _product = new ProductPresenterDto(
-                    products[id].name,
-                    products[id].qtyInStock,
+                const _product = new ProductPresenterDto({
+                    name: products[id].name,
+                    qtyInStock: products[id].qtyInStock,
                     id,
-                    products[id].picture
-                );
+                    picture: products[id].picture,
+                });
                 resolve({ result: _product });
             } else resolve({ reason: `Unknown product with id ${id}` });
         });

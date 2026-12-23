@@ -2,7 +2,8 @@ import {
     ProductControllerDto,
     ProductPresenterDto,
 } from "../../adapters/ProductDto";
-import { createObserver, Listener } from "../observer/Observer";
+import { Listener } from "../observer/Observer";
+import { productObserver, ProductEvent } from "../observers";
 
 export interface ProductUseCases {
     addProduct: (product: ProductControllerDto) => Promise<ProductPresenterDto>;
@@ -14,13 +15,6 @@ export interface ProductUseCases {
 export interface ProductService extends ProductUseCases {
     subscribe: (listener: Listener<ProductEvent>) => () => void;
 }
-
-export type ProductEvent =
-    | "CREATE_PRODUCT"
-    | "UPDATE_PRODUCT"
-    | "REMOVE_PRODUCT";
-
-export const productObserver = createObserver<ProductEvent>();
 
 export const makeProductService = (
     productUseCases: ProductUseCases

@@ -12,31 +12,31 @@ import { ProductPresenterDto } from "../../adapters/ProductDto";
 let users: Record<string, UserControllerDto> = {};
 
 const userControllerDtoToUserPresenterDto = (user: UserControllerDto) =>
-    new UserPresenterDto(
-        user.id || "User id error in repository",
-        user.userName || "User name error in repository",
-        user.firstName,
-        user.lastName,
-        user.carts?.map(
+    new UserPresenterDto({
+        id: user.id || "User id error in repository",
+        userName: user.userName || "User name error in repository",
+        firstName: user.firstName,
+        lastName: user.lastName,
+        carts: user.carts?.map(
             (cart) =>
-                new CartPresenterDto(
-                    cart.id,
-                    cart.creationDate,
-                    cart.orders?.map(
+                new CartPresenterDto({
+                    id: cart.id,
+                    creationDate: cart.creationDate,
+                    orders: cart.orders?.map(
                         (order) =>
-                            new OrderPresenterDto(
-                                order.id || "Order id error in repository",
-                                new ProductPresenterDto(
-                                    order.product.name,
-                                    order.product.qtyInStock,
-                                    order.product.id
-                                ),
-                                order.qty
-                            )
-                    )
-                )
-        )
-    );
+                            new OrderPresenterDto({
+                                id: order.id || "Order id error in repository",
+                                product: new ProductPresenterDto({
+                                    name: order.product.name,
+                                    qtyInStock: order.product.qtyInStock,
+                                    id: order.product.id,
+                                }),
+                                qty: order.qty,
+                            })
+                    ),
+                })
+        ),
+    });
 
 const inMemoryUsersToUsersPresenterDto = (
     _users: Record<string, UserControllerDto>
@@ -62,18 +62,18 @@ export const makeInMemoryUserRepository = (
     updateUser: (user: UserControllerDto) => {
         if (!user.id) throw new Error(`Repository : user id is undefined !`);
         const currentUser = users[user.id];
-        users[user.id] = new UserControllerDto(
-            user.id,
-            user.userName,
-            user.password || currentUser.password,
-            user.firstName,
-            user.lastName,
-            user.carts || currentUser.carts
-        );
+        users[user.id] = new UserControllerDto({
+            id: user.id,
+            userName: user.userName,
+            password: user.password || currentUser.password,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            carts: user.carts || currentUser.carts,
+        });
         const _user = userControllerDtoToUserPresenterDto(users[user.id]);
         return new Promise<UserResult>((resolve) => resolve({ result: _user }));
     },
-    deleteUser: (user: UserControllerDto) => {
+    deleteUser: (_user: UserControllerDto) => {
         throw Error("Not implemented");
     },
     getUserById: (id: string) => {

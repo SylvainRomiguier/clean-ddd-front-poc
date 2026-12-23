@@ -1,19 +1,25 @@
 import { Order } from "./order";
 import { UniqueId } from "./ValueObjects";
 
+export interface CartAttributes {
+    id?: string;
+    creationDate?: Date;
+    orders?: Order[];
+}
+
 export class Cart {
-    id: UniqueId;
+    id?: UniqueId;
     creationDate: Date;
     orders: Order[];
 
-    constructor(id?: string, creationDate?: Date, orders?: Order[]) {
-        this.id = new UniqueId(id);
-        this.creationDate = creationDate || new Date();
-        this.orders = orders || [];
+    constructor(attributes: CartAttributes = {}) {
+        this.id = new UniqueId(attributes.id);
+        this.creationDate = attributes.creationDate || new Date();
+        this.orders = attributes.orders || [];
     }
 
     isEqualTo(objectToCheck: Cart): boolean {
-        return objectToCheck.id.value === this.id.value;
+        return !!this.id?.isEqualTo(objectToCheck.id);
     }
 
     addOrder = (order: Order) => {

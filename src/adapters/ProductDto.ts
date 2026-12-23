@@ -1,19 +1,47 @@
 import { Product } from "../domain/product";
 
+export interface ProductControllerDtoAttributes {
+    name: string;
+    qtyInStock: number;
+    id?: string;
+    picture?: string;
+}
+
 export class ProductControllerDto {
     id?: string;
     name: string;
     qtyInStock: number;
     picture?: string;
 
-    constructor(_name: string, _qtyInStock: number, _id?: string, _picture?:string) {
-        this.id = _id;
-        this.name = _name;
-        this.qtyInStock = _qtyInStock;
-        this.picture = _picture;
+    constructor(attributes: ProductControllerDtoAttributes) {
+        this.id = attributes.id;
+        this.name = attributes.name;
+        this.qtyInStock = attributes.qtyInStock;
+        this.picture = attributes.picture;
     }
-    toDomain = () => new Product(this.name, this.qtyInStock, this.id, this.picture);
-    toProductPresenterDto = () => new ProductPresenterDto(this.name, this.qtyInStock, this.id, this.picture);
+
+    toDomain = () =>
+        new Product({
+            name: this.name,
+            qtyInStock: this.qtyInStock,
+            id: this.id,
+            picture: this.picture,
+        });
+
+    toProductPresenterDto = () =>
+        new ProductPresenterDto({
+            name: this.name,
+            qtyInStock: this.qtyInStock,
+            id: this.id,
+            picture: this.picture,
+        });
+}
+
+export interface ProductPresenterDtoAttributes {
+    name: string;
+    qtyInStock: number;
+    id?: string;
+    picture?: string;
 }
 
 export class ProductPresenterDto {
@@ -21,12 +49,27 @@ export class ProductPresenterDto {
     name: string;
     qtyInStock: number;
     picture?: string;
-    constructor(_name: string, _qtyInStock: number, _id?: string, _picture?: string) {
-        this.id = _id;
-        this.name = _name;
-        this.qtyInStock = _qtyInStock;
-        this.picture = _picture;
+
+    constructor(attributes: ProductPresenterDtoAttributes) {
+        this.id = attributes.id;
+        this.name = attributes.name;
+        this.qtyInStock = attributes.qtyInStock;
+        this.picture = attributes.picture;
     }
-    toDomain = () => new Product(this.name, this.qtyInStock, this.id, this.picture);
-    toProductControllerDto = () => new ProductControllerDto(this.name, this.qtyInStock, this.id, this.picture);
+
+    toDomain = () =>
+        new Product({
+            name: this.name,
+            qtyInStock: this.qtyInStock,
+            id: this.id,
+            picture: this.picture,
+        });
+
+    toProductControllerDto = () =>
+        new ProductControllerDto({
+            name: this.name,
+            qtyInStock: this.qtyInStock,
+            id: this.id,
+            picture: this.picture,
+        });
 }

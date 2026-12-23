@@ -4,17 +4,35 @@ import {
     ProductPresenterDto,
 } from "./ProductDto";
 
+export interface OrderControllerDtoAttributes {
+    product: ProductControllerDto;
+    qty: number;
+    id?: string;
+}
+
 export class OrderControllerDto {
     id?: string;
     product: ProductControllerDto;
     qty: number;
-    constructor(product: ProductControllerDto, qty: number, id?: string) {
-        this.id = id;
-        this.product = product;
-        this.qty = qty;
+
+    constructor(attributes: OrderControllerDtoAttributes) {
+        this.id = attributes.id;
+        this.product = attributes.product;
+        this.qty = attributes.qty;
     }
 
-    toDomain = () => new Order(this.id, this.product.toDomain(), this.qty);
+    toDomain = () =>
+        new Order({
+            id: this.id,
+            product: this.product.toDomain(),
+            qty: this.qty,
+        });
+}
+
+export interface OrderPresenterDtoAttributes {
+    id: string;
+    product: ProductPresenterDto;
+    qty: number;
 }
 
 export class OrderPresenterDto {
@@ -22,13 +40,23 @@ export class OrderPresenterDto {
     product: ProductPresenterDto;
     qty: number;
 
-    constructor(id: string, product: ProductPresenterDto, qty: number) {
-        this.id = id;
-        this.product = product;
-        this.qty = qty;
+    constructor(attributes: OrderPresenterDtoAttributes) {
+        this.id = attributes.id;
+        this.product = attributes.product;
+        this.qty = attributes.qty;
     }
 
-    toDomain = () => new Order(this.id, this.product.toDomain(), this.qty);
+    toDomain = () =>
+        new Order({
+            id: this.id,
+            product: this.product.toDomain(),
+            qty: this.qty,
+        });
 
-    toOrderControllerDto = () => new OrderControllerDto(this.product.toProductControllerDto(),this.qty, this.id);
+    toOrderControllerDto = () =>
+        new OrderControllerDto({
+            product: this.product.toProductControllerDto(),
+            qty: this.qty,
+            id: this.id,
+        });
 }

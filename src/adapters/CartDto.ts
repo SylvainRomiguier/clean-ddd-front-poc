@@ -1,48 +1,59 @@
 import { Cart } from "../domain/cart";
 import { OrderControllerDto, OrderPresenterDto } from "./OrderDto";
 
+export interface CartControllerDtoAttributes {
+    id?: string;
+    creationDate?: Date;
+    orders?: OrderControllerDto[];
+}
+
 export class CartControllerDto {
     id?: string;
     creationDate?: Date;
     orders?: OrderControllerDto[];
-    constructor(
-        id?: string,
-        creationDate?: Date,
-        orders?: OrderControllerDto[]
-    ) {
-        this.id = id;
-        this.creationDate = creationDate;
-        this.orders = orders;
+
+    constructor(attributes: CartControllerDtoAttributes = {}) {
+        this.id = attributes.id;
+        this.creationDate = attributes.creationDate;
+        this.orders = attributes.orders;
     }
 
     toDomain = () =>
-        new Cart(
-            this.id,
-            this.creationDate,
-            this.orders?.map((order) => order.toDomain())
-        );
+        new Cart({
+            id: this.id,
+            creationDate: this.creationDate,
+            orders: this.orders?.map((order) => order.toDomain()),
+        });
+}
+
+export interface CartPresenterDtoAttributes {
+    id?: string;
+    creationDate?: Date;
+    orders?: OrderPresenterDto[];
 }
 
 export class CartPresenterDto {
     id?: string;
     creationDate?: Date;
     orders?: OrderPresenterDto[];
-    constructor(
-        id?: string,
-        creationDate?: Date,
-        orders?: OrderPresenterDto[]
-    ) {
-        this.id = id;
-        this.creationDate = creationDate;
-        this.orders = orders;
+
+    constructor(attributes: CartPresenterDtoAttributes = {}) {
+        this.id = attributes.id;
+        this.creationDate = attributes.creationDate;
+        this.orders = attributes.orders;
     }
 
     toDomain = () =>
-        new Cart(
-            this.id,
-            this.creationDate,
-            this.orders?.map((order) => order.toDomain())
-        );
+        new Cart({
+            id: this.id,
+            creationDate: this.creationDate,
+            orders: this.orders?.map((order) => order.toDomain()),
+        });
 
-        toCartControllerDto = () => new CartControllerDto(this.id, this.creationDate, this.orders?.map(order => order.toOrderControllerDto()));
+    toCartControllerDto = () =>
+        new CartControllerDto({
+            id: this.id,
+            creationDate: this.creationDate,
+            orders: this.orders?.map((order) => order.toOrderControllerDto()),
+        });
 }
